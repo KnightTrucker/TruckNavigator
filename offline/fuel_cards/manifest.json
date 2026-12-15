@@ -1,19 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T14:50:41.388814+00:00",
+  "generatedAt": "2026-12-15T23:16:25.062327+00:00",
   "networks": {
     "dkv": {
-      "count": 77897,
+      "count": 77931,
       "source": "https://my.dkv-mobility.com/apidnext/geo-static-content-service/v1/station-network,zip/dkv_standard_gpx.zip"
-    },
-    "as24": {
-      "count": 4148,
-      "source": "https://network.as24.com/stationfinder/en/stations"
-    },
-    "shell": {
-      "count": 3398,
-      "source": "https://shellretaillocator.geoapp.me/api/v2/locations/within_bounds",
-      "coverage": "official-public-shell-network"
     }
   }
 }
