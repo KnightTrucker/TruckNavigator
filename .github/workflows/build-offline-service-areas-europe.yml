@@ -47,7 +47,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          bash .github/scripts/download_geofabrik_pbf.sh "$SLUG" country.osm.pbf
+          bash .github/scripts/download_geofabrik_pbf.sh "${{ matrix.slug }}" country.osm.pbf
 
           # Keep only actual service/rest areas, plus referenced nodes needed
           # to preserve way geometry for the existing Python builder.
