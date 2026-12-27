@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "country": "LU",
-  "generatedAt": "2026-11-11T12:31:58.673400+00:00",
-  "roundabouts": 1242,
-  "topologyReady": 1199,
+  "generatedAt": "2026-12-27T19:39:53.170551+00:00",
+  "roundabouts": 1240,
+  "topologyReady": 1197,
   "tileDegrees": 0.5,
   "tiles": {
     "100_11": {
       "file": "LU/100_11.json",
       "count": 23,
-      "sha256": "12d0db85cdc9fc38f7243a030a51d9ede3146ce6fa2279132557aff779e57b7c",
+      "sha256": "5984cf2c30d6a18f29367282effa03767ff1825dc2fdb4f3bf485271cbfda487",
       "bbox": [
         50.0,
         5.5,
@@ -20,7 +20,7 @@
     "100_12": {
       "file": "LU/100_12.json",
       "count": 47,
-      "sha256": "9f3f6b9373affe7ae10f867d1790cc7362940505189152acb85076f9e43fd4d6",
+      "sha256": "38aacf353ee6414fbb725b6a2d7e24e558e4092b8f17c2c5eb4a9f6e26e78c7b",
       "bbox": [
         50.0,
         6.0,
@@ -42,7 +42,7 @@
     "98_12": {
       "file": "LU/98_12.json",
       "count": 84,
-      "sha256": "5c6ca15a48ea4026494ddfe8a05d3cbe352b929dd0d9e9d647225d3c6794d248",
+      "sha256": "d2e7e77dfbc755b956348270ca6965e1ab53f818679c8ac1b3346fa877a8b652",
       "bbox": [
         49.0,
         6.0,
@@ -52,8 +52,8 @@
     },
     "99_11": {
       "file": "LU/99_11.json",
-      "count": 289,
-      "sha256": "bd7c0ffefc733a427fd3462b8e02f23865776892c255386c9453f2f5cf4559d1",
+      "count": 290,
+      "sha256": "bf94a13f4c6027247e39210733ce0acea9e5c5e391b41a8ee4d18cb5bf653de1",
       "bbox": [
         49.5,
         5.5,
@@ -63,8 +63,8 @@
     },
     "99_12": {
       "file": "LU/99_12.json",
-      "count": 765,
-      "sha256": "3092dc7dcce5e3ba3f6b1589faf259132fdf94d95d4f026b8f6e3746da9e137f",
+      "count": 762,
+      "sha256": "9b4e63416d1753ab7d4cc7103345e529663c50b6d34fc661b05707775b968bd7",
       "bbox": [
         49.5,
         6.0,

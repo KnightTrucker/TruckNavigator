@@ -1,52 +1,52 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-11T12:31:58.723729+00:00",
+  "generatedAt": "2026-12-27T19:39:53.245288+00:00",
   "countries": {
     "IT": {
       "manifest": "IT/manifest.json",
-      "roundabouts": 82398,
-      "topologyReady": 79056,
+      "roundabouts": 83401,
+      "topologyReady": 80036,
       "tiles": 207
     },
     "FR": {
       "manifest": "FR/manifest.json",
-      "roundabouts": 143783,
-      "topologyReady": 139641,
+      "roundabouts": 145194,
+      "topologyReady": 141023,
       "tiles": 315
     },
     "DE": {
       "manifest": "DE/manifest.json",
-      "roundabouts": 37058,
-      "topologyReady": 35972,
+      "roundabouts": 37269,
+      "topologyReady": 36182,
       "tiles": 221
     },
     "CH": {
       "manifest": "CH/manifest.json",
-      "roundabouts": 5278,
-      "topologyReady": 5089,
+      "roundabouts": 5403,
+      "topologyReady": 5195,
       "tiles": 32
     },
     "AT": {
       "manifest": "AT/manifest.json",
-      "roundabouts": 7182,
-      "topologyReady": 6993,
+      "roundabouts": 7231,
+      "topologyReady": 7039,
       "tiles": 56
     },
     "BE": {
       "manifest": "BE/manifest.json",
-      "roundabouts": 15676,
-      "topologyReady": 15156,
+      "roundabouts": 15732,
+      "topologyReady": 15213,
       "tiles": 24
     },
     "LU": {
       "manifest": "LU/manifest.json",
-      "roundabouts": 1242,
-      "topologyReady": 1199,
+      "roundabouts": 1240,
+      "topologyReady": 1197,
       "tiles": 7
     }
   },
-  "totalRoundabouts": 292617,
-  "topologyReady": 283106,
+  "totalRoundabouts": 295470,
+  "topologyReady": 285885,
   "tileDegrees": 0.5,
   "authority": "ORS maneuver; OSM offline topology enrichment"
 }
