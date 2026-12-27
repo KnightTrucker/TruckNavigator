@@ -7,7 +7,7 @@ SLUG="${1:?country slug required}"
 OUT="${2:?output path required}"
 BASE="https://download.geofabrik.de/europe"
 INDEX="${OUT}.index.html"
-PART="${OUT}.part"
+PART="${OUT%.osm.pbf}.part.osm.pbf"
 URL=""
 
 mkdir -p "$(dirname "$OUT")"
