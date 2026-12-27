@@ -57,7 +57,7 @@ if [ -z "$URL" ]; then
     --retry 8 --retry-all-errors --retry-delay 10 \
     --connect-timeout 30 --max-time 3600 \
     --speed-limit 1500000 --speed-time 90 \
-    -C - -o "$PART" "$URL"
+    -o "$PART" "$URL"
 else
   echo "Resolved Geofabrik extract: $URL"
   if [ ! -s "$PART" ]; then
@@ -65,7 +65,7 @@ else
       --retry 8 --retry-all-errors --retry-delay 10 \
       --connect-timeout 30 --max-time 3600 \
       --speed-limit 1500000 --speed-time 90 \
-      -C - -o "$PART" "$URL"
+    -o "$PART" "$URL"
   fi
 fi
 
