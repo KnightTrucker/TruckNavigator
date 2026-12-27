@@ -1,52 +1,52 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-12T12:15:50.459086+00:00",
+  "generatedAt": "2026-12-27T09:57:11.239488+00:00",
   "countries": {
     "IT": {
       "manifest": "IT/manifest.json",
-      "uniqueWays": 661699,
-      "tileEntries": 665741,
+      "uniqueWays": 669923,
+      "tileEntries": 674008,
       "tiles": 218
     },
     "FR": {
       "manifest": "FR/manifest.json",
-      "uniqueWays": 836600,
-      "tileEntries": 842165,
+      "uniqueWays": 846034,
+      "tileEntries": 851630,
       "tiles": 325
     },
     "DE": {
       "manifest": "DE/manifest.json",
-      "uniqueWays": 1500294,
-      "tileEntries": 1507641,
+      "uniqueWays": 1509438,
+      "tileEntries": 1516808,
       "tiles": 229
     },
     "CH": {
       "manifest": "CH/manifest.json",
-      "uniqueWays": 128313,
-      "tileEntries": 128858,
+      "uniqueWays": 129264,
+      "tileEntries": 129811,
       "tiles": 36
     },
     "AT": {
       "manifest": "AT/manifest.json",
-      "uniqueWays": 165308,
-      "tileEntries": 166107,
+      "uniqueWays": 166174,
+      "tileEntries": 166978,
       "tiles": 66
     },
     "BE": {
       "manifest": "BE/manifest.json",
-      "uniqueWays": 138374,
-      "tileEntries": 139102,
+      "uniqueWays": 139426,
+      "tileEntries": 140157,
       "tiles": 25
     },
     "LU": {
       "manifest": "LU/manifest.json",
-      "uniqueWays": 29428,
-      "tileEntries": 29645,
+      "uniqueWays": 29696,
+      "tileEntries": 29916,
       "tiles": 7
     }
   },
-  "totalUniqueWays": 3460016,
-  "totalTileEntries": 3479259,
+  "totalUniqueWays": 3489955,
+  "totalTileEntries": 3509308,
   "tileDegrees": 0.5,
   "authority": "ORS canonical maneuver; offline OSM lane enrichment only",
   "fallback": "existing live OSM/Overpass lane enrichment"
