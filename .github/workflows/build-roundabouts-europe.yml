@@ -171,8 +171,22 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          rm -rf offline/roundabouts
-          mv offline/roundabouts.new offline/roundabouts
+          if [[ "${GITHUB_REF}" != "refs/heads/main" ]]; then
+            echo "Validation run on ${GITHUB_REF}; publication to main is disabled."
+            exit 0
+          fi
+          swap_directory() {
+            local fresh="$1" live="$2" backup="${2}.previous"
+            rm -rf "$backup"
+            if [[ -d "$live" ]]; then mv "$live" "$backup"; fi
+            if ! mv "$fresh" "$live"; then
+              [[ ! -d "$backup" ]] || mv "$backup" "$live"
+              echo "ERROR: swap failed; previous database restored: $live" >&2
+              return 1
+            fi
+            rm -rf "$backup"
+          }
+          swap_directory offline/roundabouts.new offline/roundabouts
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A offline/roundabouts
