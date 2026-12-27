@@ -84,7 +84,7 @@ jobs:
 
             bash .github/scripts/download_geofabrik_pbf.sh "$SLUG" "$PBF"
             .venv/bin/python .dynamic_lanes_builder.py "$CC" "$PBF" offline/dynamic_lanes.new
-            rm -f "$PBF" "$INDEX"
+            rm -f "$PBF"
           }
           build_country IT italy
           build_country FR france
