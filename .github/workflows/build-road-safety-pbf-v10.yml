@@ -206,8 +206,18 @@ jobs:
             cs[cc]={'manifest':f'{cc}/manifest.json','records':d['records'],'counts':d['counts'],'tiles':len(d['tiles'])}
           (r/'manifest.json').write_text(json.dumps({'schemaVersion':10,'generatedAt':datetime.now(timezone.utc).isoformat(),'countries':cs,'totalRecords':tot,'counts':c,'tileDegrees':0.5,'source':'Geofabrik OSM PBF + osmium prefilter','scope':'IT,FR,DE,CH,AT,BE,LU'},indent=2))
           PY
-          rm -rf offline/road_safety_v10
-          mv offline/road_safety_v10.new offline/road_safety_v10
+          swap_directory() {
+            local fresh="$1" live="$2" backup="${2}.previous"
+            rm -rf "$backup"
+            if [[ -d "$live" ]]; then mv "$live" "$backup"; fi
+            if ! mv "$fresh" "$live"; then
+              [[ ! -d "$backup" ]] || mv "$backup" "$live"
+              echo "ERROR: swap failed; previous database restored: $live" >&2
+              return 1
+            fi
+            rm -rf "$backup"
+          }
+          swap_directory offline/road_safety_v10.new offline/road_safety_v10
           # C-0.0.22: ROAD POINTS v1
           rm -rf offline/road_points_v1.new
           mkdir -p offline/road_points_v1.new
@@ -230,8 +240,11 @@ jobs:
             cs[cc]={'manifest':f'{cc}/manifest.json','records':d['records'],'counts':d['counts'],'tiles':len(d['tiles'])}
           (r/'manifest.json').write_text(json.dumps({'schemaVersion':1,'generatedAt':datetime.now(timezone.utc).isoformat(),'countries':cs,'totalRecords':tot,'counts':c,'tileDegrees':0.5,'kinds':{'s':'traffic_signals','x':'level_crossing','j':'motorway_junction','t':'toll_booth/toll_gantry'},'source':'Geofabrik OSM PBF + osmium prefilter','scope':'IT,FR,DE,CH,AT,BE,LU'},indent=2))
           PY
-          rm -rf offline/road_points_v1
-          mv offline/road_points_v1.new offline/road_points_v1
+          swap_directory offline/road_points_v1.new offline/road_points_v1
+          if [[ "${GITHUB_REF}" != "refs/heads/main" ]]; then
+            echo "Validation run on ${GITHUB_REF}; publication to main is disabled."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A offline/road_safety_v10 offline/road_points_v1
