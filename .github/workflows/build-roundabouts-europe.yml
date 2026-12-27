@@ -138,7 +138,7 @@ jobs:
 
             bash .github/scripts/download_geofabrik_pbf.sh "$SLUG" "$PBF"
             .venv/bin/python .roundabout_builder.py "$CC" "$PBF" offline/roundabouts.new
-            rm -f "$PBF" "$INDEX"
+            rm -f "$PBF"
           }
           build_country IT italy
           build_country FR france
