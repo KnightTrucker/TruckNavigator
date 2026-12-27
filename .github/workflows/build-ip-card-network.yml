@@ -58,6 +58,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if [[ "${GITHUB_REF}" != "refs/heads/main" ]]; then
+            echo "Validation run on ${GITHUB_REF}; publication to main is disabled."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add offline/fuel_cards/ipcard.json offline/fuel_cards/manifest.json
