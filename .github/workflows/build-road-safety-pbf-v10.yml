@@ -41,7 +41,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          bash .github/scripts/download_geofabrik_pbf.sh "${{ matrix.slug }}" country.osm.pbf
+          ALLOW_OSMFR_FALLBACK=1 bash .github/scripts/download_geofabrik_pbf.sh "${{ matrix.slug }}" country.osm.pbf
 
           osmium tags-filter country.osm.pbf \
             nwr/highway=speed_camera nwr/enforcement=maxspeed \
