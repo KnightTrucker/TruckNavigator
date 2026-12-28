@@ -75,6 +75,10 @@ elif [ ! -s "$PART" ]; then
 fi
 
 if [ "$DOWNLOAD_FAILED" -eq 1 ] || [ ! -s "$PART" ]; then
+  if [[ "${ALLOW_OSMFR_FALLBACK:-0}" != "1" ]]; then
+    echo "Geofabrik download failed; alternate mirrors are disabled for this workflow." >&2
+    exit 1
+  fi
   rm -f "$PART"
   echo "Geofabrik primary download failed for $SLUG; trying independent Geofabrik mirror."
   ALT_URL="https://download-ext2.geofabrik.de/europe/$SLUG-latest.osm.pbf"
@@ -89,7 +93,6 @@ if [ "$DOWNLOAD_FAILED" -eq 1 ] || [ ! -s "$PART" ]; then
     MIRROR_URL="$(python3 - "$MIRROR_INDEX" "$SLUG" <<'PY'
 import re,sys
 from datetime import datetime,timezone
-from html import unescape
 from urllib.request import urlopen
 index,slug=sys.argv[1:]
 try:
@@ -99,8 +102,8 @@ except Exception as e:
 name=f'{slug}-latest.osm.pbf'
 rows=re.findall(r'<tr[^>]*>(.*?)</tr>',html,re.I|re.S)
 for row in rows:
-    if re.search(r'href=["\\']'+re.escape(name)+r'["\\']',row,re.I):
-        m=re.search(r'(\\d{2}-[A-Za-z]{3}-\\d{4}\\s+\\d{2}:\\d{2})',row)
+    if f'href="{name}"' in row or f"href='{name}'" in row:
+        m=re.search(r"[0-9]{2}-[A-Za-z]{3}-[0-9]{4} [0-9]{2}:[0-9]{2}",row)
         if not m:
             raise SystemExit('mirror listing has no usable modification date')
         stamp=datetime.strptime(m.group(1),'%d-%b-%Y %H:%M').replace(tzinfo=timezone.utc)
