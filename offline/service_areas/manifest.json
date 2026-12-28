@@ -1,58 +1,58 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-11-10T12:28:57.010189Z",
+  "generatedAt": "2026-12-28T20:38:20.496204Z",
   "graphRequired": false,
   "countries": {
     "IT": {
       "file": "IT.json",
-      "count": 4966,
-      "sha256": "4fa7235b953f556a4a1876c9fb6fb45c6a1d82ceec72a057dfa3aa813ad5a039",
+      "count": 4247,
+      "sha256": "d1fc73ba0a036286f930176a269fb6603561949a87259b54088a310ac7c2fe69",
       "schemaVersion": 6,
-      "generatedAt": "2026-11-10T11:27:47.378022Z"
+      "generatedAt": "2026-12-28T19:31:05.835057Z"
     },
     "FR": {
       "file": "FR.json",
-      "count": 3084,
-      "sha256": "4b82b0a65f1412ed6e3dd9c56d55cb77fef48f733a141b9eea22609c31254809",
+      "count": 3096,
+      "sha256": "d88eed4e34386560d6eea42fc51056ae8cdb392577429a1ae4fc2f9bbd1d51bd",
       "schemaVersion": 6,
-      "generatedAt": "2026-11-10T11:56:21.307800Z"
+      "generatedAt": "2026-12-28T19:43:40.111015Z"
     },
     "DE": {
       "file": "DE.json",
-      "count": 3776,
-      "sha256": "63b6b64484b2eef1182da0e1c916a0761be6206c1c9362b57cce0f5c3364ca40",
+      "count": 3772,
+      "sha256": "21dbb35febacc4b42527bfb7ae88f5ef5b9043d7073f03051a2b77e773df56f7",
       "schemaVersion": 6,
-      "generatedAt": "2026-11-10T12:05:43.526963Z"
+      "generatedAt": "2026-12-28T20:02:19.282811Z"
     },
     "CH": {
       "file": "CH.json",
-      "count": 255,
-      "sha256": "2e3c4bbfd1fd8d32c4b8a0b1a33bde404ac821e4d63c06b4aa8048d8931ba808",
+      "count": 258,
+      "sha256": "c467e91f564263b0ec1de6e272de5bc69342899e5f523f64f0e82b03eb03759e",
       "schemaVersion": 6,
-      "generatedAt": "2026-11-10T12:11:30.315903Z"
+      "generatedAt": "2026-12-28T20:08:46.473785Z"
     },
     "AT": {
       "file": "AT.json",
-      "count": 410,
-      "sha256": "588344eebf521603cea02bd44b3725916ef0047172949eecde309b4c2bc002e4",
+      "count": 412,
+      "sha256": "003897bd5954138ac70cf2a33076aaf59bc3a22c9c1a49ba2abeac238f0c467b",
       "schemaVersion": 6,
-      "generatedAt": "2026-11-10T12:19:40.356777Z"
+      "generatedAt": "2026-12-28T20:15:51.560124Z"
     },
     "BE": {
       "file": "BE.json",
-      "count": 224,
-      "sha256": "11583c21e71ff4daf55c8004ee479dceda8e6a73deaf0fc0597f013a1dc11f06",
+      "count": 225,
+      "sha256": "1d58504ba5b5c0ddae3c3103a35e6d069a722568b0125e6a919795148749cb7d",
       "schemaVersion": 6,
-      "generatedAt": "2026-11-10T12:24:37.460653Z"
+      "generatedAt": "2026-12-28T20:25:53.958601Z"
     },
     "LU": {
       "file": "LU.json",
-      "count": 164,
-      "sha256": "ca090fced31476a868b6e1dee91adaee1814a7fac3ee23430e1d1607f5a393f3",
+      "count": 169,
+      "sha256": "55ca8270e84887c18fb2d7d6e968ee472639caec5524b3995c39bd53b9289761",
       "schemaVersion": 6,
-      "generatedAt": "2026-11-10T12:26:51.942174Z"
+      "generatedAt": "2026-12-28T20:34:51.423954Z"
     }
   },
-  "totalAreas": 12879,
+  "totalAreas": 12179,
   "scope": "IT,FR,DE,CH,AT,BE,LU"
 }
