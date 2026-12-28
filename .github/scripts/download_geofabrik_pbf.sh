@@ -100,21 +100,21 @@ try:
 except Exception as e:
     raise SystemExit(f'cannot read OSM France mirror index: {e}')
 name=f'{slug}-latest.osm.pbf'
-rows=re.findall(r'<tr[^>]*>(.*?)</tr>',html,re.I|re.S)
-for row in rows:
-    if f'href="{name}"' in row or f"href='{name}'" in row:
-        m=re.search(r"[0-9]{2}-[A-Za-z]{3}-[0-9]{4} [0-9]{2}:[0-9]{2}",row)
-        if not m:
-            raise SystemExit('mirror listing has no usable modification date')
-        stamp=datetime.strptime(m.group(1),'%d-%b-%Y %H:%M').replace(tzinfo=timezone.utc)
-        age=(datetime.now(timezone.utc)-stamp).total_seconds()
-        if age < -86400 or age > 30*86400:
-            raise SystemExit(f'mirror extract too old or future-dated: {stamp.isoformat()}')
-        print(f'https://download.openstreetmap.fr/extracts/europe/{name}')
-        print(stamp.isoformat(),file=sys.stderr)
-        break
-else:
+# Do not assume Apache's directory listing uses table rows: some mirrors
+# render entries in <pre> blocks. Match the exact href, then its adjacent date.
+link=re.search(r'<a\\b[^>]*href=["\\']'+re.escape(name)+r'["\\'][^>]*>.*?</a>',html,re.I|re.S)
+if not link:
     raise SystemExit(f'{name} not listed on OSM France mirror')
+tail=html[link.end():link.end()+500]
+m=re.search(r"[0-9]{2}-[A-Za-z]{3}-[0-9]{4} [0-9]{2}:[0-9]{2}",tail)
+if not m:
+    raise SystemExit('mirror listing has no usable modification date')
+stamp=datetime.strptime(m.group(0),'%d-%b-%Y %H:%M').replace(tzinfo=timezone.utc)
+age=(datetime.now(timezone.utc)-stamp).total_seconds()
+if age < -86400 or age > 30*86400:
+    raise SystemExit(f'mirror extract too old or future-dated: {stamp.isoformat()}')
+print(f'https://download.openstreetmap.fr/extracts/europe/{name}')
+print(stamp.isoformat(),file=sys.stderr)
 PY
 )" || MIRROR_URL=""
     if [ -z "$MIRROR_URL" ]; then
