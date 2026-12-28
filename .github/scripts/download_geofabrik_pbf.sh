@@ -49,23 +49,95 @@ if [ -z "$URL" ]; then
   done
 fi
 
-# Last resort: Geofabrik's latest alias, following all HTTP redirects.
+# Last resort: try Geofabrik's latest alias first. If the main host is
+# unreachable, use the independent Geofabrik mirror and then the OSM France
+# daily country mirror (with freshness + checksum validation).
+DOWNLOAD_FAILED=0
 if [ -z "$URL" ]; then
   URL="$BASE/$SLUG-latest.osm.pbf"
   echo "Index/date lookup unavailable; trying redirected latest extract: $URL"
-  curl --location --fail --silent --show-error \
+  if ! curl --location --fail --silent --show-error \
     --retry 8 --retry-all-errors --retry-delay 10 \
     --connect-timeout 30 --max-time 3600 \
     --speed-limit 1500000 --speed-time 90 \
-    -o "$PART" "$URL"
-else
+    -o "$PART" "$URL"; then
+    DOWNLOAD_FAILED=1
+  fi
+elif [ ! -s "$PART" ]; then
   echo "Resolved Geofabrik extract: $URL"
-  if [ ! -s "$PART" ]; then
+  if ! curl --location --fail --silent --show-error \
+    --retry 8 --retry-all-errors --retry-delay 10 \
+    --connect-timeout 30 --max-time 3600 \
+    --speed-limit 1500000 --speed-time 90 \
+    -o "$PART" "$URL"; then
+    DOWNLOAD_FAILED=1
+  fi
+fi
+
+if [ "$DOWNLOAD_FAILED" -eq 1 ] || [ ! -s "$PART" ]; then
+  rm -f "$PART"
+  echo "Geofabrik primary download failed for $SLUG; trying independent Geofabrik mirror."
+  ALT_URL="https://download-ext2.geofabrik.de/europe/$SLUG-latest.osm.pbf"
+  if ! curl --location --fail --silent --show-error \
+    --retry 3 --retry-all-errors --retry-delay 8 \
+    --connect-timeout 20 --max-time 3600 \
+    --speed-limit 1500000 --speed-time 90 \
+    -o "$PART" "$ALT_URL"; then
+    rm -f "$PART"
+    echo "Independent Geofabrik mirror unavailable; trying OpenStreetMap France mirror."
+    MIRROR_INDEX="https://download.openstreetmap.fr/extracts/europe/"
+    MIRROR_URL="$(python3 - "$MIRROR_INDEX" "$SLUG" <<'PY'
+import re,sys
+from datetime import datetime,timezone
+from html import unescape
+from urllib.request import urlopen
+index,slug=sys.argv[1:]
+try:
+    html=urlopen(index,timeout=30).read().decode('utf-8','replace')
+except Exception as e:
+    raise SystemExit(f'cannot read OSM France mirror index: {e}')
+name=f'{slug}-latest.osm.pbf'
+rows=re.findall(r'<tr[^>]*>(.*?)</tr>',html,re.I|re.S)
+for row in rows:
+    if re.search(r'href=["\\']'+re.escape(name)+r'["\\']',row,re.I):
+        m=re.search(r'(\\d{2}-[A-Za-z]{3}-\\d{4}\\s+\\d{2}:\\d{2})',row)
+        if not m:
+            raise SystemExit('mirror listing has no usable modification date')
+        stamp=datetime.strptime(m.group(1),'%d-%b-%Y %H:%M').replace(tzinfo=timezone.utc)
+        age=(datetime.now(timezone.utc)-stamp).total_seconds()
+        if age < -86400 or age > 30*86400:
+            raise SystemExit(f'mirror extract too old or future-dated: {stamp.isoformat()}')
+        print(f'https://download.openstreetmap.fr/extracts/europe/{name}')
+        print(stamp.isoformat(),file=sys.stderr)
+        break
+else:
+    raise SystemExit(f'{name} not listed on OSM France mirror')
+PY
+)" || MIRROR_URL=""
+    if [ -z "$MIRROR_URL" ]; then
+      echo "No sufficiently recent OSM France mirror extract found for $SLUG." >&2
+      exit 1
+    fi
+    echo "Using OSM France mirror: $MIRROR_URL"
     curl --location --fail --silent --show-error \
-      --retry 8 --retry-all-errors --retry-delay 10 \
+      --retry 5 --retry-all-errors --retry-delay 10 \
       --connect-timeout 30 --max-time 3600 \
-      --speed-limit 1500000 --speed-time 90 \
-    -o "$PART" "$URL"
+      --speed-limit 1000000 --speed-time 120 \
+      -o "$PART" "$MIRROR_URL"
+    MD5_FILE="${PART}.md5"
+    curl --location --fail --silent --show-error \
+      --retry 3 --retry-all-errors --retry-delay 5 \
+      --connect-timeout 20 --max-time 120 \
+      -o "$MD5_FILE" "$MIRROR_URL.md5"
+    EXPECTED_MD5="$(awk 'NR==1 {print $1}' "$MD5_FILE")"
+    [[ "$EXPECTED_MD5" =~ ^[[:xdigit:]]{32}$ ]] || {
+      echo "Invalid or missing MD5 from OSM France mirror." >&2
+      exit 1
+    }
+    echo "$EXPECTED_MD5  $PART" | md5sum --check --status -
+    rm -f "$MD5_FILE"
+  else
+    echo "Using independent Geofabrik mirror: $ALT_URL"
   fi
 fi
 
