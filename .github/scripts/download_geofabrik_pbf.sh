@@ -102,7 +102,7 @@ except Exception as e:
 name=f'{slug}-latest.osm.pbf'
 # Do not assume Apache's directory listing uses table rows: some mirrors
 # render entries in <pre> blocks. Match the exact href, then its adjacent date.
-link=re.search(r'<a\\b[^>]*href=["\\']'+re.escape(name)+r'["\\'][^>]*>.*?</a>',html,re.I|re.S)
+link=re.search(r"<a\b[^>]*href=['\"]"+re.escape(name)+r"['\"][^>]*>.*?</a>",html,re.I|re.S)
 if not link:
     raise SystemExit(f'{name} not listed on OSM France mirror')
 tail=html[link.end():link.end()+500]
