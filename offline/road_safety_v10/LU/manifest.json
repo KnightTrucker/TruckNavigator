@@ -1,52 +1,52 @@
 {
   "schemaVersion": 10,
   "country": "LU",
-  "generatedAt": "2026-11-13T11:05:18.104815+00:00",
-  "records": 39187,
+  "generatedAt": "2026-12-28T21:19:17.825908+00:00",
+  "records": 39959,
   "counts": {
-    "restrictions": 8216,
+    "restrictions": 8261,
     "cameras": 39,
-    "speedlimits": 33156,
-    "tunnels": 5139,
-    "overtaking": 76,
-    "tolls": 104,
+    "speedlimits": 33825,
+    "tunnels": 5235,
+    "overtaking": 81,
+    "tolls": 115,
     "hazmat": 44
   },
   "tiles": {
     "98_12": {
       "file": "LU/98_12.json",
-      "count": 1652,
-      "sha256": "ada001ed4ce38bbf3ff7115945ecd218442fc61bf2a5477d650ecb859f416c94"
+      "count": 1711,
+      "sha256": "beaf005d3d69833c19e7855e096b9e2ada5c3d31003eeaaf2a3eea7ef934fedf"
     },
     "99_12": {
       "file": "LU/99_12.json",
-      "count": 25299,
-      "sha256": "843c5aab2b879b2bf3ad84b90b4a5c82cb52cd47be4c0696c99749136b3c78b7"
+      "count": 25770,
+      "sha256": "6890f0d32c33b4b9d8af581848dbde1d7e4d3271b04ebb810616a81032d36727"
     },
     "99_11": {
       "file": "LU/99_11.json",
-      "count": 8880,
-      "sha256": "03cfe3aae18be39d425387f296762eefea2cae9ede2082272371aa2fbad32709"
+      "count": 8978,
+      "sha256": "1b111dcf8e2ef0cc13228f32701606423f5996349109340099333927347130da"
     },
     "100_11": {
       "file": "LU/100_11.json",
-      "count": 1080,
-      "sha256": "190d2beb0f04c2c0a74f75a753b05b439accd5bd402a9a62d13974069fbb96a7"
+      "count": 1096,
+      "sha256": "905b1a03d8df239c1cf64c7b8fde6804fff535a1666c511ee5c4e0260c530120"
     },
     "100_12": {
       "file": "LU/100_12.json",
-      "count": 1597,
-      "sha256": "8f48edff43e10b3118c03fa7b14661be1826c1ef5744a46428d67e38fef788a2"
+      "count": 1632,
+      "sha256": "4a1562d0d4bb3d2190438b964ff7c0a88304c37ea19012a7c13090e3fccaaccf"
     },
     "99_13": {
       "file": "LU/99_13.json",
-      "count": 337,
-      "sha256": "e41de5ef7c8b32d89a66971d118167d3e23cecacb939c81d3ecaf24d4da62115"
+      "count": 418,
+      "sha256": "77c97847685e483508b717940dd6b0e651ae420bcfdcef05c746ab0c78f0820b"
     },
     "98_11": {
       "file": "LU/98_11.json",
-      "count": 342,
-      "sha256": "32e9e79cc42663f199301661a6df34955dec7290fe2b850da2ddb32f55920350"
+      "count": 354,
+      "sha256": "aafc9e14257b024f58b35bc0910cfcb1945efe4a52d20e6c5a814d30d3f886e5"
     }
   }
 }

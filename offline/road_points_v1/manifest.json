@@ -1,57 +1,57 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-13T12:03:19.408390+00:00",
+  "generatedAt": "2026-12-28T21:22:24.449770+00:00",
   "countries": {
     "IT": {
       "manifest": "IT/manifest.json",
-      "records": 53933,
+      "records": 54262,
       "counts": {
-        "signals": 33098,
-        "level_crossings": 11738,
-        "junctions": 7477,
-        "tolls": 1620
+        "signals": 33301,
+        "level_crossings": 11796,
+        "junctions": 7527,
+        "tolls": 1638
       },
       "tiles": 199
     },
     "FR": {
       "manifest": "FR/manifest.json",
-      "records": 131489,
+      "records": 132037,
       "counts": {
-        "signals": 91223,
-        "level_crossings": 29732,
-        "junctions": 8674,
-        "tolls": 1860
+        "signals": 91806,
+        "level_crossings": 29709,
+        "junctions": 8684,
+        "tolls": 1838
       },
       "tiles": 312
     },
     "DE": {
       "manifest": "DE/manifest.json",
-      "records": 213413,
+      "records": 214490,
       "counts": {
-        "signals": 143931,
-        "level_crossings": 59326,
-        "junctions": 10006,
+        "signals": 144411,
+        "level_crossings": 59901,
+        "junctions": 10028,
         "tolls": 150
       },
       "tiles": 227
     },
     "CH": {
       "manifest": "CH/manifest.json",
-      "records": 17362,
+      "records": 17414,
       "counts": {
-        "signals": 9364,
-        "level_crossings": 6968,
-        "junctions": 986,
+        "signals": 9407,
+        "level_crossings": 6976,
+        "junctions": 987,
         "tolls": 44
       },
       "tiles": 34
     },
     "AT": {
       "manifest": "AT/manifest.json",
-      "records": 20790,
+      "records": 20823,
       "counts": {
-        "signals": 10945,
-        "level_crossings": 8301,
+        "signals": 10982,
+        "level_crossings": 8297,
         "junctions": 1326,
         "tolls": 218
       },
@@ -59,33 +59,33 @@
     },
     "BE": {
       "manifest": "BE/manifest.json",
-      "records": 19766,
+      "records": 19796,
       "counts": {
-        "signals": 13422,
-        "level_crossings": 4757,
-        "junctions": 1487,
+        "signals": 13466,
+        "level_crossings": 4750,
+        "junctions": 1480,
         "tolls": 100
       },
       "tiles": 24
     },
     "LU": {
       "manifest": "LU/manifest.json",
-      "records": 1911,
+      "records": 1924,
       "counts": {
-        "signals": 1318,
-        "level_crossings": 450,
+        "signals": 1327,
+        "level_crossings": 454,
         "junctions": 143,
         "tolls": 0
       },
       "tiles": 6
     }
   },
-  "totalRecords": 458664,
+  "totalRecords": 460746,
   "counts": {
-    "signals": 303301,
-    "level_crossings": 121272,
-    "junctions": 30099,
-    "tolls": 3992
+    "signals": 304700,
+    "level_crossings": 121883,
+    "junctions": 30175,
+    "tolls": 3988
   },
   "tileDegrees": 0.5,
   "kinds": {

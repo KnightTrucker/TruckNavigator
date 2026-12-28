@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "country": "LU",
-  "generatedAt": "2026-11-13T11:05:18.456479+00:00",
-  "records": 1911,
+  "generatedAt": "2026-12-28T21:19:18.034249+00:00",
+  "records": 1924,
   "counts": {
-    "signals": 1318,
-    "level_crossings": 450,
+    "signals": 1327,
+    "level_crossings": 454,
     "junctions": 143,
     "tolls": 0
   },
   "tiles": {
     "99_12": {
       "file": "LU/99_12.json",
-      "count": 1439,
-      "sha256": "2a7b0383f737663942dd58e51b4624e943d710e33db75b6d650210ac67716992"
+      "count": 1445,
+      "sha256": "e105eff98b31ea91a0a08e73ba59f2086fb371cf54f9283479c354a846315a8a"
     },
     "98_12": {
       "file": "LU/98_12.json",
@@ -22,13 +22,13 @@
     },
     "99_11": {
       "file": "LU/99_11.json",
-      "count": 320,
-      "sha256": "e7a65e60964e6835827e217c9427af6d9e9305b8e419e165405ae07ecc723b38"
+      "count": 327,
+      "sha256": "b11c2fd57e4ec0bf2efe8ec97dfbe39ea45aa7d6fafd908c3efe8e2aa2159202"
     },
     "100_11": {
       "file": "LU/100_11.json",
       "count": 6,
-      "sha256": "8de505e7f14b8446e25d712830e6a90114dc7233b2ecc8c9015a0b732d8a0ace"
+      "sha256": "29c3f729256f840fe1c1b5841c8cee698148268aa67336606cc67b47423f5cc4"
     },
     "98_11": {
       "file": "LU/98_11.json",
@@ -38,7 +38,7 @@
     "100_12": {
       "file": "LU/100_12.json",
       "count": 9,
-      "sha256": "8714ef2f702f0b54fc5ef008f5afb9ac71b9ab91f4256cc5407c652cdac6e473"
+      "sha256": "827092ef8509687e96a3f02693c480cb011b35185b2319a51b59e4d673eab4f1"
     }
   }
 }

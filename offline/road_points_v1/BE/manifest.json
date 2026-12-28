@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "country": "BE",
-  "generatedAt": "2026-11-13T11:01:17.681739+00:00",
-  "records": 19766,
+  "generatedAt": "2026-12-28T21:08:26.821749+00:00",
+  "records": 19796,
   "counts": {
-    "signals": 13422,
-    "level_crossings": 4757,
-    "junctions": 1487,
+    "signals": 13466,
+    "level_crossings": 4750,
+    "junctions": 1480,
     "tolls": 100
   },
   "tiles": {
@@ -17,13 +17,13 @@
     },
     "101_8": {
       "file": "BE/101_8.json",
-      "count": 5000,
-      "sha256": "5ecf630c467b2681e83462b0f6a686afe0c1a6ffbfae78f17448bf14f3b0a194"
+      "count": 4999,
+      "sha256": "24fc2cf8bf24fc7459ac7175ff00b9608d2ed103e6eb4c6790355c0862ba0aae"
     },
     "101_11": {
       "file": "BE/101_11.json",
-      "count": 1156,
-      "sha256": "605cd282c77cc3b2a2d21766f9aa2c0d8b7a4a862ae55d7b5b1fe05c62d4339a"
+      "count": 1160,
+      "sha256": "3876ff40ab1a83a27fb50fc474f6004e1461af1a2fd7af8b8bb263c0914e440a"
     },
     "99_11": {
       "file": "BE/99_11.json",
@@ -32,8 +32,8 @@
     },
     "101_9": {
       "file": "BE/101_9.json",
-      "count": 938,
-      "sha256": "af57d258c71f1a73fc7c052a31b6954f6c3a1c99c714b6402b3e6b56f5b0fbf2"
+      "count": 939,
+      "sha256": "de5f39c2866c4bcdf41ca9d9b4e84f70cd7757421cb9e2e7511a7bef50c559e0"
     },
     "100_9": {
       "file": "BE/100_9.json",
@@ -42,18 +42,18 @@
     },
     "100_10": {
       "file": "BE/100_10.json",
-      "count": 131,
-      "sha256": "c4271dc6010703dfad7f2120945e52a0d080803f82929501b1e9923380ef40cb"
+      "count": 129,
+      "sha256": "d4396c094facbe5a025e8fa4ca306bd5484eaf4e278a6d417db033c4d702b67a"
     },
     "101_7": {
       "file": "BE/101_7.json",
       "count": 640,
-      "sha256": "51b33bc88e5fbb14f1de980f12d0f0b6a6e05eac24881b63c96a279d5b91a646"
+      "sha256": "618ccfe69b15063da854b11584bb349e8bc47770fb7619f928a8258e16bbdac7"
     },
     "102_7": {
       "file": "BE/102_7.json",
-      "count": 1321,
-      "sha256": "54dd9ccdc5d9e034e7d407e817211dcaf90da6eaf3c384b4dce3f327c4b84543"
+      "count": 1313,
+      "sha256": "925dc7cb27fd2f25a30de10d3779490f9f1ba7ffb6701050e9416b2f30e90908"
     },
     "100_11": {
       "file": "BE/100_11.json",
@@ -62,38 +62,38 @@
     },
     "102_11": {
       "file": "BE/102_11.json",
-      "count": 116,
-      "sha256": "3921f8bf13e39bec4bd2c29e852fa5c860b8ec4fcee903e8c6eb41bf71d62118"
+      "count": 122,
+      "sha256": "3221b8498e25c39671ceeb62d64f8c075af5c2d941e836903e55669ce2b88731"
     },
     "101_6": {
       "file": "BE/101_6.json",
-      "count": 1249,
-      "sha256": "25ea9ee95ff1767a895ba14fb1d43b760b0d46885cf1c9a617ac4aed33c7888a"
+      "count": 1252,
+      "sha256": "4786e3d827b14d55ff70587062786b192c0846ba7fd92c0454f8de6f0b29ddaf"
     },
     "100_8": {
       "file": "BE/100_8.json",
-      "count": 818,
-      "sha256": "bd3d89843eeb0193d9ef908e7d24fe22a496cc76801da7a424f5eb94199c5761"
+      "count": 819,
+      "sha256": "7954e2ad4b8ed84d3cf60c9554b5d90895bdb3da71e6d00e87ae0d900af4c2fa"
     },
     "99_10": {
       "file": "BE/99_10.json",
-      "count": 77,
-      "sha256": "ad85b53daa666b917e896562051c4902db4d30277b43e916ebdd56f5eda10323"
+      "count": 76,
+      "sha256": "136286a7cb8e3bd5313b7655748dfa388c853bca0d3599298711a5d400190739"
     },
     "102_8": {
       "file": "BE/102_8.json",
-      "count": 3577,
-      "sha256": "d0523f01f3bd2c3f770b22530138eea51816df01d098356c3084003cd3aac08f"
+      "count": 3594,
+      "sha256": "df86284b0b2a0271d6c697e14d7dd61fa16c8b0d4c38f36b7e510e2df5997e5f"
     },
     "102_9": {
       "file": "BE/102_9.json",
-      "count": 899,
-      "sha256": "b79bd8ad6d1391d217fee13caec98a2e0efc4a1a52e969f32be2f54f832acc1a"
+      "count": 901,
+      "sha256": "9e426c1240fa862d903501d6ace1c7fa413012d8a292d2f88b84c812b9ba0ff4"
     },
     "101_10": {
       "file": "BE/101_10.json",
       "count": 806,
-      "sha256": "dffaf46363f857865547dcdbe5f294f0aee46932b1f048725ead6dc9b2851287"
+      "sha256": "8621353feb58e2e26c8931c0badb1b67e9e0417cf52c1ce35b678e90394f67a9"
     },
     "101_12": {
       "file": "BE/101_12.json",
@@ -102,18 +102,18 @@
     },
     "102_5": {
       "file": "BE/102_5.json",
-      "count": 485,
-      "sha256": "044d379f889d2eca7ecb3ec81675b5d43f1d2e6988b1183cde2e38b83f58c14e"
+      "count": 486,
+      "sha256": "b91936b44014baaa9321033bfd59887142b9c106842f8e3a8b49da6b86bcd92c"
     },
     "102_10": {
       "file": "BE/102_10.json",
-      "count": 477,
-      "sha256": "55a7d8013283be4632eb88af5f9cdccaf16c54ef2a340ab70367f156dc3924d5"
+      "count": 476,
+      "sha256": "928771aa39ab79e3afd0283f181878c0f7d009706756416448a1f143a618177e"
     },
     "102_6": {
       "file": "BE/102_6.json",
-      "count": 852,
-      "sha256": "f46fe92239a55dea762000eb63e161871b04e520994c60ef53e8a751a45bf7e6"
+      "count": 860,
+      "sha256": "65a17c4262048c7b58ce36ad3a4d3e4f58960223d8d861a0d68e430fafae8253"
     },
     "101_5": {
       "file": "BE/101_5.json",
