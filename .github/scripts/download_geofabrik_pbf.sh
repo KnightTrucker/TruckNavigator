@@ -128,10 +128,13 @@ PY
       --speed-limit 1000000 --speed-time 120 \
       -o "$PART" "$MIRROR_URL"
     MD5_FILE="${PART}.md5"
+    # OSM France publishes the checksum beside the stable country filename,
+    # not beside the -latest alias (e.g. france.osm.pbf.md5).
+    MD5_URL="https://download.openstreetmap.fr/extracts/europe/${SLUG}.osm.pbf.md5"
     curl --location --fail --silent --show-error \
       --retry 3 --retry-all-errors --retry-delay 5 \
       --connect-timeout 20 --max-time 120 \
-      -o "$MD5_FILE" "$MIRROR_URL.md5"
+      -o "$MD5_FILE" "$MD5_URL"
     EXPECTED_MD5="$(awk 'NR==1 {print $1}' "$MD5_FILE")"
     [[ "$EXPECTED_MD5" =~ ^[[:xdigit:]]{32}$ ]] || {
       echo "Invalid or missing MD5 from OSM France mirror." >&2
