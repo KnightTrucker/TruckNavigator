@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "country": "CH",
-  "generatedAt": "2026-12-27T19:34:13.672690+00:00",
-  "roundabouts": 5403,
-  "topologyReady": 5195,
+  "generatedAt": "2026-12-30T12:05:10.242946+00:00",
+  "roundabouts": 5489,
+  "topologyReady": 5273,
   "tileDegrees": 0.5,
   "tiles": {
     "91_17": {
       "file": "CH/91_17.json",
       "count": 63,
-      "sha256": "e41796c53435e90cd2640270c3b83daa1b57c09f3cf80ba0f28989db3d6ff46a",
+      "sha256": "97baaa227622969b21a8668ac595efd7fb0109a3819b811cc09749df96e6ac69",
       "bbox": [
         45.5,
         8.5,
@@ -97,7 +97,7 @@
     "92_17": {
       "file": "CH/92_17.json",
       "count": 119,
-      "sha256": "7aff7f80b7124ea71fb6c37d8ea4aee2488de145cec1556561affc63e1743733",
+      "sha256": "6bbf68195d963ed99be4243e6013effef09b68c2ec78421eaaae6c42587a01d4",
       "bbox": [
         46.0,
         8.5,
@@ -141,7 +141,7 @@
     "93_13": {
       "file": "CH/93_13.json",
       "count": 547,
-      "sha256": "103a8aaf07bc699828d2740f2c0d0c11c57de146a233132185c000623d0eeb49",
+      "sha256": "63fb6de71d06286051494d169636ef1a772eb1824dc31032385d7ca67d6f7e16",
       "bbox": [
         46.5,
         6.5,
@@ -152,7 +152,7 @@
     "93_14": {
       "file": "CH/93_14.json",
       "count": 694,
-      "sha256": "67a5caebb7bcb099ed781a445104d10be7c0926cc65792ac4536916d89a6999f",
+      "sha256": "9c84f64de8f8ea1c3cf81ae826c4492e4a57f2e4b680c245b09d549de06a2dca",
       "bbox": [
         46.5,
         7.0,
@@ -162,8 +162,8 @@
     },
     "93_15": {
       "file": "CH/93_15.json",
-      "count": 322,
-      "sha256": "af39dc1ccd40db2697e1f0824e43ee6d2031e05a240afaa1a202509e0b792696",
+      "count": 325,
+      "sha256": "df5d1e21946184ebd999b10c58ee2237e1e0a1aa23b28e612b4a68bc1bac570d",
       "bbox": [
         46.5,
         7.5,
@@ -206,8 +206,8 @@
     },
     "93_19": {
       "file": "CH/93_19.json",
-      "count": 127,
-      "sha256": "c278c87e3f6ec24165b005b20184ce75922230b7097c4e2e4028fcaf8d2367c9",
+      "count": 132,
+      "sha256": "92102b15362ca6dd172065a4469bc605f0a00169a9a7936806c2faf04a045965",
       "bbox": [
         46.5,
         9.5,
@@ -240,7 +240,7 @@
     "94_14": {
       "file": "CH/94_14.json",
       "count": 334,
-      "sha256": "b29ba49a996642a05dae977485fdd4ddb1d114635062fe173338ac1bd6f55fb2",
+      "sha256": "3ff7b4abc0364e3e36136dea2343b0d9e0bd6893d5dfdadb993582342576eea0",
       "bbox": [
         47.0,
         7.0,
@@ -250,8 +250,8 @@
     },
     "94_15": {
       "file": "CH/94_15.json",
-      "count": 364,
-      "sha256": "14a25aeb71c62d08b1b489dfed090cab10d8f67a894926ca5dfd967845aa60c8",
+      "count": 374,
+      "sha256": "b9d82a03862e78a3739d8e71bb6175a0f7f73e1b142877270c31f565fa100326",
       "bbox": [
         47.0,
         7.5,
@@ -261,8 +261,8 @@
     },
     "94_16": {
       "file": "CH/94_16.json",
-      "count": 521,
-      "sha256": "7e8146573ab6f98e5c400b98eb4827af3f3eae4c5e2640d22d19c03eade82db3",
+      "count": 578,
+      "sha256": "e5f0c8b6ca96d8e8316d287e913e57d3367ac1dbd68307dbdd55ee810633901e",
       "bbox": [
         47.0,
         8.0,
@@ -273,7 +273,7 @@
     "94_17": {
       "file": "CH/94_17.json",
       "count": 337,
-      "sha256": "16a541ddb60fc1224ee6114806a28824f049fd1d3bd21231540fea24eb089c67",
+      "sha256": "8071bb49be9ed96750bcc7729f86390e0a4b74526e521fb622225a9865f9d996",
       "bbox": [
         47.0,
         8.5,
@@ -283,8 +283,8 @@
     },
     "94_18": {
       "file": "CH/94_18.json",
-      "count": 132,
-      "sha256": "7b6b3d6d09568d6044f3f8eaea274b8cb6b840be32affa97f0f0485069ae471d",
+      "count": 136,
+      "sha256": "26c6ceb56416f615b36f8d37e5d877759663617fabca0cec0e7f93a72bde7b87",
       "bbox": [
         47.0,
         9.0,
@@ -294,8 +294,8 @@
     },
     "94_19": {
       "file": "CH/94_19.json",
-      "count": 28,
-      "sha256": "e3a2b798f44878ecb2136f0775ee00579431cc62cfd264bdbbe4f97b86702ecc",
+      "count": 35,
+      "sha256": "1d563bf540231855b986608f61519e1c74aa56948af9793de24d19b578c13393",
       "bbox": [
         47.0,
         9.5,
@@ -317,7 +317,7 @@
     "95_15": {
       "file": "CH/95_15.json",
       "count": 164,
-      "sha256": "8e03c312e995a0b84381dce12b36b9899901d77b3d5120f061fcfc37e2d0da91",
+      "sha256": "c180912c555a808aceb05948927ca6a4043793ccd4dd6fa75475d82009e713ca",
       "bbox": [
         47.5,
         7.5,
