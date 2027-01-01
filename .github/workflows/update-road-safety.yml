@@ -83,13 +83,19 @@ jobs:
                   return None
 
           def previous_items():
-              if not OLD_SPLIT.exists():
-                  return []
-              try:
-                  obj = json.loads(OLD_SPLIT.read_text(encoding="utf-8"))
-                  return obj.get("items", [])
-              except Exception:
-                  return []
+              # Supports both legacy single-country files and the new chunked layout.
+              chunk_files = sorted(
+                  (Path("road_safety")).glob(f"{CODE}-[0-9][0-9][0-9].json")
+              )
+              sources = chunk_files if chunk_files else ([OLD_SPLIT] if OLD_SPLIT.exists() else [])
+              collected = []
+              for source in sources:
+                  try:
+                      obj = json.loads(source.read_text(encoding="utf-8"))
+                      collected.extend(obj.get("items", []))
+                  except Exception as exc:
+                      print(f"WARNING: previous database unreadable ({source}): {exc}")
+              return collected
 
           PREVIOUS = previous_items()
 
