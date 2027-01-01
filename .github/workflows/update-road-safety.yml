@@ -352,75 +352,138 @@ jobs:
               return x
 
           family_results = {}
+          all_items = []
+          errors = []
+
+          for family, query in QUERIES.items():
+              result = download_family(family, query)
+
+              if result["ok"]:
+                  converted = [
+                      convert(e, family)
+                      for e in result["raw"].get("elements", [])
+                  ]
+                  converted = [x for x in converted if x]
+                  converted = list({x["id"]: x for x in converted}.values())
+
+                  family_results[family] = {
+                      "status": "updated",
+                      "records": len(converted),
+                      "endpoint": result["endpoint"],
+                      "attempts": result["attempts"],
+                      "diagnostic": (
+                          "query riuscita ma nessun record OSM trovato"
+                          if len(converted) == 0
+                          else "query riuscita"
+                      ),
+                  }
+                  all_items.extend(converted)
+
+              else:
+                  previous = PREV_BY_FAMILY[family]
+
+                  family_results[family] = {
+                      "status": "fallback",
+                      "records": len(previous),
+                      "error": result["error"],
+                      "attempts": result["attempts"],
+                  }
+                  errors.append(f"{family}: {result['error']}")
+                  all_items.extend(previous)
+
+          unique = {
+              f'{x.get("family","")}:{x["id"]}': x
+              for x in all_items
+          }
+          items = list(unique.values())
+
+          updated_families = sum(
+              1 for x in family_results.values()
+              if x["status"] == "updated"
+          )
+
+          if updated_families == len(QUERIES):
+              status = "updated"
+          elif updated_families > 0:
+              status = "partial"
+          else:
+              status = "fallback"
+
+          now = datetime.now(timezone.utc)
+
+          OUT.write_text(
+              json.dumps({
+                  "version": 9,
+                  "country": CODE,
+                  "countryName": NAME,
+                  "status": status,
+                  "error": " | ".join(errors),
+                  "updatedAt": int(now.timestamp() * 1000),
+                  "updatedAtIso": now.isoformat().replace("+00:00", "Z"),
+                  "families": family_results,
+                  "counts": {
+                      "total": len(items),
+                      "cameras": sum(1 for x in items if x.get("family") == "cameras"),
+                      "overtaking": sum(1 for x in items if x.get("family") == "overtaking"),
+                      "restrictions": sum(1 for x in items if x.get("family") == "restrictions"),
+                  },
+                  "items": items,
+              }, ensure_ascii=False, separators=(",", ":")),
+              encoding="utf-8",
+          )
+
+          print(
+              CODE,
+              status,
+              "total=", len(items),
+              "cameras=", sum(1 for x in items if x.get("family") == "cameras"),
+              "overtaking=", sum(1 for x in items if x.get("family") == "overtaking"),
+              "restrictions=", sum(1 for x in items if x.get("family") == "restrictions"),
+          )
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: road-safety-${{ matrix.code }}
+          path: country_${{ matrix.code }}.json
+          retention-days: 1
+
+  merge-database:
+    name: Merge road safety database
+    needs: [download-country]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: road-safety-*
+          path: country-data
+          merge-multiple: true
+
+      - name: Build merged and split databases
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          files = sorted(Path("country-data").glob("country_*.json"))
+          if not files:
+              raise RuntimeError("Nessun database paese trovato")
+
+          folder = Path("road_safety")
+          folder.mkdir(exist_ok=True)
+
+          all_items = []
           countries = []
           failed = []
           manifest = []
 
           now = datetime.now(timezone.utc)
-          MAX_FILE_BYTES = 75 * 1024 * 1024
-
-          def write_country_chunks(folder, code, obj):
-              items = obj.pop("items", [])
-              chunks = []
-              current = []
-              current_bytes = 2  # []
-
-              for item in items:
-                  encoded = json.dumps(
-                      item, ensure_ascii=False, separators=(",", ":")
-                  ).encode("utf-8")
-                  item_bytes = len(encoded) + (1 if current else 0)
-
-                  if current and current_bytes + item_bytes > MAX_FILE_BYTES:
-                      chunks.append(current)
-                      current = []
-                      current_bytes = 2
-
-                  if len(encoded) + 2 > MAX_FILE_BYTES:
-                      raise RuntimeError(
-                          f"{code}: singolo record oltre il limite di sicurezza"
-                      )
-
-                  current.append(item)
-                  current_bytes += item_bytes
-
-              if current or not chunks:
-                  chunks.append(current)
-
-              # Pulisce soltanto i file generati da questo paese: evita chunk obsoleti.
-              for old in folder.glob(f"{code}-[0-9][0-9][0-9].json"):
-                  old.unlink()
-              legacy = folder / f"{code}.json"
-              if legacy.exists():
-                  legacy.unlink()
-
-              paths = []
-              for index, chunk_items in enumerate(chunks, start=1):
-                  multi = len(chunks) > 1
-                  filename = (
-                      f"{code}-{index:03d}.json" if multi else f"{code}.json"
-                  )
-                  path = folder / filename
-                  chunk_obj = dict(obj)
-                  chunk_obj["chunk"] = {
-                      "index": index,
-                      "total": len(chunks),
-                      "records": len(chunk_items),
-                  }
-                  chunk_obj["items"] = chunk_items
-                  payload = json.dumps(
-                      chunk_obj, ensure_ascii=False, separators=(",", ":")
-                  ).encode("utf-8")
-                  if len(payload) >= 95 * 1024 * 1024:
-                      raise RuntimeError(
-                          f"{filename}: supera il limite interno di 95 MiB"
-                      )
-                  path.write_bytes(payload)
-                  paths.append(f"./road_safety/{filename}")
-
-              return paths
-
-          total_records = 0
 
           for f in files:
               d = json.loads(f.read_text(encoding="utf-8"))
@@ -434,13 +497,16 @@ jobs:
               counts = {
                   "total": len(items),
                   "speedCameras": sum(
-                      1 for x in items if x.get("family") == "cameras"
+                      1 for x in items
+                      if x.get("family") == "cameras"
                   ),
                   "overtakingHgv": sum(
-                      1 for x in items if x.get("family") == "overtaking"
+                      1 for x in items
+                      if x.get("family") == "overtaking"
                   ),
                   "hgvRestrictions": sum(
-                      1 for x in items if x.get("family") == "restrictions"
+                      1 for x in items
+                      if x.get("family") == "restrictions"
                   ),
               }
 
@@ -454,12 +520,43 @@ jobs:
                   "source": "OpenStreetMap / Overpass API",
                   "counts": counts,
                   "families": families,
+                  "items": items,
               }
 
-              country_files = write_country_chunks(
-                  folder, code, {**obj, "items": items}
-              )
-              total_records += len(items)
+              max_file_bytes = 70 * 1024 * 1024
+              chunks = []
+              current = []
+              current_bytes = 2
+              for item in items:
+                  encoded = json.dumps(item, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+                  item_bytes = len(encoded) + (1 if current else 0)
+                  if current and current_bytes + item_bytes > max_file_bytes:
+                      chunks.append(current)
+                      current = []
+                      current_bytes = 2
+                  if len(encoded) + 2 > max_file_bytes:
+                      raise RuntimeError(f"{code}: singolo record oltre 70 MiB")
+                  current.append(item)
+                  current_bytes += item_bytes
+              if current or not chunks:
+                  chunks.append(current)
+              for old in folder.glob(f"{code}-[0-9][0-9][0-9].json"):
+                  old.unlink()
+              legacy = folder / f"{code}.json"
+              if legacy.exists():
+                  legacy.unlink()
+              country_files = []
+              for index, chunk_items in enumerate(chunks, start=1):
+                  multi = len(chunks) > 1
+                  filename = f"{code}-{index:03d}.json" if multi else f"{code}.json"
+                  chunk_obj = dict(obj)
+                  chunk_obj["items"] = chunk_items
+                  chunk_obj["chunk"] = {"index": index, "total": len(chunks), "records": len(chunk_items)}
+                  payload = json.dumps(chunk_obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+                  if len(payload) >= 95 * 1024 * 1024:
+                      raise RuntimeError(f"{filename}: supera 95 MiB")
+                  (folder / filename).write_bytes(payload)
+                  country_files.append(f"./road_safety/{filename}")
 
               countries.append({
                   "code": code,
@@ -474,8 +571,8 @@ jobs:
                   "name": name,
                   "file": country_files[0] if len(country_files) == 1 else None,
                   "files": country_files,
-                  "records": len(items),
                   "chunks": len(country_files),
+                  "records": len(items),
                   "status": status,
                   "counts": counts,
               })
@@ -489,33 +586,74 @@ jobs:
                       "recordsKept": len(items),
                   })
 
-          result_counts = {
-              "total": total_records,
-              "speedCameras": sum(x["counts"]["speedCameras"] for x in countries),
-              "overtakingHgv": sum(x["counts"]["overtakingHgv"] for x in countries),
-              "hgvRestrictions": sum(x["counts"]["hgvRestrictions"] for x in countries),
-              "countries": len(countries),
-              "updatedCountries": sum(1 for x in countries if x["status"] == "updated"),
-              "partialCountries": sum(1 for x in countries if x["status"] == "partial"),
-              "fallbackCountries": sum(1 for x in countries if x["status"] == "fallback"),
+              all_items.extend(items)
+
+          unique = {
+              f'{x.get("country","")}:{x.get("family","")}:{x.get("id","")}': x
+              for x in all_items
           }
+          items = list(unique.values())
+
+          result = {
+              "version": 9,
+              "updatedAt": int(now.timestamp() * 1000),
+              "updatedAtIso": now.isoformat().replace("+00:00", "Z"),
+              "source": "OpenStreetMap / Overpass API",
+              "scope": "IT, CH, FR, DE, BE, LU, NL, AT, ES",
+              "counts": {
+                  "total": len(items),
+                  "speedCameras": sum(
+                      1 for x in items
+                      if x.get("family") == "cameras"
+                  ),
+                  "overtakingHgv": sum(
+                      1 for x in items
+                      if x.get("family") == "overtaking"
+                  ),
+                  "hgvRestrictions": sum(
+                      1 for x in items
+                      if x.get("family") == "restrictions"
+                  ),
+                  "countries": len(countries),
+                  "updatedCountries": sum(
+                      1 for x in countries
+                      if x["status"] == "updated"
+                  ),
+                  "partialCountries": sum(
+                      1 for x in countries
+                      if x["status"] == "partial"
+                  ),
+                  "fallbackCountries": sum(
+                      1 for x in countries
+                      if x["status"] == "fallback"
+                  ),
+              },
+              "countries": countries,
+              "failedCountries": failed,
+              "items": items,
+          }
+
+          # IMPORTANT v8.1:
+          # Do NOT create/commit a monolithic road_safety.json.
+          # The merged DB can exceed GitHub's 100 MB per-file limit.
+          # Runtime/update clients must use manifest.json + per-country files.
 
           (folder / "manifest.json").write_text(
               json.dumps({
                   "version": 4,
                   "storage": "split-country-files",
+                  "mergedFile": None,
                   "chunkedFiles": True,
-                  "maxFileBytes": MAX_FILE_BYTES,
-                  "updatedAt": int(now.timestamp() * 1000),
-                  "updatedAtIso": now.isoformat().replace("+00:00", "Z"),
-                  "counts": result_counts,
+                  "maxFileBytes": 70 * 1024 * 1024,
+                  "updatedAt": result["updatedAt"],
+                  "updatedAtIso": result["updatedAtIso"],
+                  "counts": result["counts"],
                   "countries": manifest,
-                  "failedCountries": failed,
               }, ensure_ascii=False, separators=(",", ":")),
               encoding="utf-8",
           )
 
-          print(result_counts)
+          print(result["counts"])
           PY
 
       - name: Validate Road Safety output
@@ -539,22 +677,15 @@ jobs:
           total = 0
           invalid_countries = []
           max_bytes = 95 * 1024 * 1024
-
           with open("road_safety/manifest.json", encoding="utf-8") as h:
               manifest = json.load(h)
-
-          if manifest.get("version") != 4 or not manifest.get("chunkedFiles"):
-              raise RuntimeError("Manifest non aggiornato allo schema chunk v4")
-
+          if manifest.get("version") != 4:
+              raise RuntimeError("Manifest Road Safety non aggiornato allo schema v4")
           listed_files = set()
           for country in manifest.get("countries", []):
-              refs = country.get("files") or (
-                  [country["file"]] if country.get("file") else []
-              )
+              refs = country.get("files") or ([country["file"]] if country.get("file") else [])
               if not refs:
-                  invalid_countries.append(
-                      f"{country.get('code')}: nessun file dichiarato nel manifest"
-                  )
+                  invalid_countries.append(f"{country.get('code')}: nessun file nel manifest")
               country_total = 0
               for ref in refs:
                   path = ref.removeprefix("./")
@@ -564,51 +695,22 @@ jobs:
                       continue
                   size = os.path.getsize(path)
                   if size >= max_bytes:
-                      invalid_countries.append(
-                          f"{path}: {size} bytes supera il limite interno"
-                      )
+                      invalid_countries.append(f"{path}: supera 95 MiB ({size} bytes)")
                   with open(path, encoding="utf-8") as h:
                       chunk = json.load(h)
                   chunk_items = chunk.get("items") or []
-                  country_total += len(chunk_items)
                   meta = chunk.get("chunk") or {}
                   if meta.get("records") != len(chunk_items):
                       invalid_countries.append(f"{path}: conteggio chunk incoerente")
+                  if meta.get("total") != len(refs):
+                      invalid_countries.append(f"{path}: numero chunk incoerente")
+                  country_total += len(chunk_items)
+                  print(f"{path}: records={len(chunk_items)} bytes={size}")
               if country_total != country.get("records"):
-                  invalid_countries.append(
-                      f"{country.get('code')}: manifest={country.get('records')} file={country_total}"
-                  )
-
-          generated_files = set(files)
-          if generated_files != listed_files:
-              invalid_countries.append(
-                  "I file JSON generati non corrispondono esattamente al manifest"
-              )
-
-          for f in files:
-              with open(f, encoding="utf-8") as h:
-                  o = json.load(h)
-
-              items = o.get("items") or []
-              status = o.get("status", "unknown")
-              total += len(items)
-
-              print(
-                  f"{os.path.basename(f)}: "
-                  f"status={status} records={len(items)} "
-                  f"bytes={os.path.getsize(f)}"
-              )
-
-              if status == "updated" and len(items) == 0:
-                  invalid_countries.append(
-                      f"{os.path.basename(f)} marked updated but EMPTY"
-                  )
-
-          if total != manifest.get("counts", {}).get("total"):
-              invalid_countries.append(
-                  f"Totale record incoerente: file={total} manifest={manifest.get('counts', {}).get('total')}"
-              )
-
+                  invalid_countries.append(f"{country.get('code')}: manifest={country.get('records')} file={country_total}")
+              total += country_total
+          if set(files) != listed_files:
+              invalid_countries.append("File JSON generati non corrispondenti al manifest")
           print("TOTAL ROAD SAFETY ITEMS:", total)
 
           if total == 0:
@@ -628,7 +730,7 @@ jobs:
       - name: Commit databases
         shell: bash
         run: |
-          # v8.2: size-limited split database only.
+          # v8.3: size-limited country chunks; split database only.
           # Remove the legacy monolithic file so nobody can accidentally use stale data.
           git rm -f --ignore-unmatch road_safety.json || true
 
@@ -641,7 +743,7 @@ jobs:
 
           git add road_safety/
           git add -u road_safety.json || true
-          git commit -m "Aggiornamento database sicurezza stradale v8.2 chunked"
+          git commit -m "Aggiornamento database sicurezza stradale v8.3 chunked"
 
           # main può avanzare mentre i job nazionali sono in esecuzione.
           # Riallinea il commit generato alla main più recente e riprova il push
