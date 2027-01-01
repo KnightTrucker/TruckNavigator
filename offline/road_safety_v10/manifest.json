@@ -1,115 +1,115 @@
 {
   "schemaVersion": 10,
-  "generatedAt": "2026-12-28T21:22:23.359900+00:00",
+  "generatedAt": "2027-01-01T13:45:20.880719+00:00",
   "countries": {
     "IT": {
       "manifest": "IT/manifest.json",
-      "records": 939934,
+      "records": 940884,
       "counts": {
-        "tolls": 24207,
-        "speedlimits": 644288,
-        "cameras": 5297,
-        "restrictions": 64924,
-        "overtaking": 13048,
-        "tunnels": 265094,
+        "tolls": 24209,
+        "speedlimits": 645052,
+        "cameras": 5305,
+        "restrictions": 65059,
+        "overtaking": 13049,
+        "tunnels": 265233,
         "hazmat": 1097
       },
       "tiles": 234
     },
     "FR": {
       "manifest": "FR/manifest.json",
-      "records": 2199341,
+      "records": 2262428,
       "counts": {
-        "speedlimits": 1795436,
-        "tolls": 27607,
-        "restrictions": 79446,
-        "cameras": 3916,
-        "overtaking": 13947,
-        "tunnels": 358165,
-        "hazmat": 2362
+        "speedlimits": 1846999,
+        "tolls": 29175,
+        "restrictions": 84842,
+        "cameras": 4163,
+        "overtaking": 14519,
+        "tunnels": 367817,
+        "hazmat": 2494
       },
       "tiles": 340
     },
     "DE": {
       "manifest": "DE/manifest.json",
-      "records": 3822480,
+      "records": 3868084,
       "counts": {
-        "restrictions": 292858,
-        "speedlimits": 2937944,
-        "hazmat": 73188,
-        "overtaking": 34215,
-        "cameras": 5222,
-        "tolls": 4328,
-        "tunnels": 751481
+        "restrictions": 295761,
+        "speedlimits": 2976245,
+        "hazmat": 73232,
+        "overtaking": 34604,
+        "cameras": 5285,
+        "tolls": 5304,
+        "tunnels": 757754
       },
-      "tiles": 240
+      "tiles": 243
     },
     "CH": {
       "manifest": "CH/manifest.json",
-      "records": 346292,
+      "records": 370972,
       "counts": {
-        "speedlimits": 259865,
-        "cameras": 610,
-        "restrictions": 21946,
-        "tolls": 12210,
-        "tunnels": 78559,
-        "overtaking": 1603,
-        "hazmat": 193
+        "speedlimits": 280249,
+        "cameras": 694,
+        "restrictions": 23709,
+        "tolls": 12396,
+        "overtaking": 1848,
+        "tunnels": 81910,
+        "hazmat": 208
       },
-      "tiles": 37
+      "tiles": 39
     },
     "AT": {
       "manifest": "AT/manifest.json",
-      "records": 510376,
+      "records": 510659,
       "counts": {
-        "restrictions": 28493,
-        "speedlimits": 353430,
-        "cameras": 1442,
+        "restrictions": 28504,
+        "speedlimits": 353638,
+        "cameras": 1441,
         "tolls": 25032,
         "overtaking": 6771,
-        "tunnels": 140939,
+        "tunnels": 141011,
         "hazmat": 215
       },
       "tiles": 68
     },
     "BE": {
       "manifest": "BE/manifest.json",
-      "records": 426174,
+      "records": 447966,
       "counts": {
-        "tolls": 32207,
-        "cameras": 1684,
-        "speedlimits": 344032,
-        "restrictions": 27118,
+        "tolls": 32538,
+        "cameras": 1700,
+        "speedlimits": 363306,
+        "restrictions": 28079,
         "hazmat": 26,
-        "tunnels": 71702,
-        "overtaking": 1519
+        "tunnels": 73929,
+        "overtaking": 1583
       },
-      "tiles": 29
+      "tiles": 32
     },
     "LU": {
       "manifest": "LU/manifest.json",
-      "records": 39959,
+      "records": 39510,
       "counts": {
-        "restrictions": 8261,
+        "restrictions": 8236,
         "cameras": 39,
-        "speedlimits": 33825,
-        "tunnels": 5235,
-        "overtaking": 81,
-        "tolls": 115,
+        "speedlimits": 33405,
+        "tunnels": 5213,
+        "overtaking": 76,
+        "tolls": 104,
         "hazmat": 44
       },
       "tiles": 7
     }
   },
-  "totalRecords": 8284556,
+  "totalRecords": 8440503,
   "counts": {
-    "tolls": 125706,
-    "speedlimits": 6368820,
-    "cameras": 18210,
-    "restrictions": 523046,
-    "overtaking": 71184,
-    "tunnels": 1671175,
-    "hazmat": 77125
+    "tolls": 128758,
+    "speedlimits": 6498894,
+    "cameras": 18627,
+    "restrictions": 534190,
+    "overtaking": 72450,
+    "tunnels": 1692867,
+    "hazmat": 77316
   },
   "tileDegrees": 0.5,
   "source": "Geofabrik OSM PBF + osmium prefilter",
