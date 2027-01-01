@@ -538,32 +538,76 @@ jobs:
 
           total = 0
           invalid_countries = []
+          max_bytes = 95 * 1024 * 1024
+
+          with open("road_safety/manifest.json", encoding="utf-8") as h:
+              manifest = json.load(h)
+
+          if manifest.get("version") != 4 or not manifest.get("chunkedFiles"):
+              raise RuntimeError("Manifest non aggiornato allo schema chunk v4")
+
+          listed_files = set()
+          for country in manifest.get("countries", []):
+              refs = country.get("files") or (
+                  [country["file"]] if country.get("file") else []
+              )
+              if not refs:
+                  invalid_countries.append(
+                      f"{country.get('code')}: nessun file dichiarato nel manifest"
+                  )
+              country_total = 0
+              for ref in refs:
+                  path = ref.removeprefix("./")
+                  listed_files.add(path)
+                  if not os.path.isfile(path):
+                      invalid_countries.append(f"{path}: file mancante")
+                      continue
+                  size = os.path.getsize(path)
+                  if size >= max_bytes:
+                      invalid_countries.append(
+                          f"{path}: {size} bytes supera il limite interno"
+                      )
+                  with open(path, encoding="utf-8") as h:
+                      chunk = json.load(h)
+                  chunk_items = chunk.get("items") or []
+                  country_total += len(chunk_items)
+                  meta = chunk.get("chunk") or {}
+                  if meta.get("records") != len(chunk_items):
+                      invalid_countries.append(f"{path}: conteggio chunk incoerente")
+              if country_total != country.get("records"):
+                  invalid_countries.append(
+                      f"{country.get('code')}: manifest={country.get('records')} file={country_total}"
+                  )
+
+          generated_files = set(files)
+          if generated_files != listed_files:
+              invalid_countries.append(
+                  "I file JSON generati non corrispondono esattamente al manifest"
+              )
 
           for f in files:
               with open(f, encoding="utf-8") as h:
                   o = json.load(h)
 
               items = o.get("items") or []
-              counts = o.get("counts") or {}
               status = o.get("status", "unknown")
-
-              cams = counts.get("speedCameras", 0)
-              overtaking = counts.get("overtakingHgv", 0)
-              restrictions = counts.get("hgvRestrictions", 0)
-
               total += len(items)
 
               print(
                   f"{os.path.basename(f)}: "
-                  f"status={status} total={len(items)} "
-                  f"cameras={cams} overtaking={overtaking} "
-                  f"restrictions={restrictions}"
+                  f"status={status} records={len(items)} "
+                  f"bytes={os.path.getsize(f)}"
               )
 
               if status == "updated" and len(items) == 0:
                   invalid_countries.append(
                       f"{os.path.basename(f)} marked updated but EMPTY"
                   )
+
+          if total != manifest.get("counts", {}).get("total"):
+              invalid_countries.append(
+                  f"Totale record incoerente: file={total} manifest={manifest.get('counts', {}).get('total')}"
+              )
 
           print("TOTAL ROAD SAFETY ITEMS:", total)
 
